@@ -1,0 +1,854 @@
+/* styles.css
+    Basic project styles + header & navigation layout, color scheme, typography
+*/
+
+/* Color & layout tokens */
+:root{
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --primary: #0b5fff;      /* brand / accents */
+  --accent: #14b8a6;       /* secondary accent */
+  --text: #0f1724;
+  --muted: #6b7280;
+  --header-height: 64px;
+  --shadow: 0 6px 18px rgba(15,23,36,0.06);
+  --radius: 10px;
+}
+
+/* Reset / sensible defaults */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+                    Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  line-height: 1.5;
+  font-size: 16px;
+}
+
+/* Simple centered content container */
+.container {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Header & navigation */
+header.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.86), rgba(255,255,255,0.80));
+  box-shadow: var(--shadow);
+  backdrop-filter: saturate(120%) blur(6px);
+}
+
+/* Header inner row */
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* Brand / logo */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  text-decoration: none;
+  color: var(--text);
+}
+.brand .logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  box-shadow: 0 3px 8px rgba(11,95,255,0.12);
+}
+.brand .site-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+/* Navigation */
+nav.site-nav ul {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .45rem .75rem;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background .16s ease, transform .08s ease, color .12s ease;
+}
+
+/* Primary CTA in nav */
+nav.site-nav a.cta {
+  background: linear-gradient(90deg, var(--primary), #1967ff);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(11,95,255,0.12);
+  font-weight: 600;
+}
+
+nav.site-nav a:hover:not(.cta) {
+  background: rgba(11,95,255,0.06);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+nav.site-nav a:focus {
+  outline: 3px solid rgba(11,95,255,0.12);
+  outline-offset: 2px;
+}
+
+/* Active link */
+nav.site-nav a.active {
+  color: var(--primary);
+  background: rgba(20,184,166,0.08);
+}
+
+/* Mobile responsive behavior */
+@media (max-width: 768px) {
+  .container {
+     padding-left: 0.75rem;
+     padding-right: 0.75rem;
+  }
+
+  nav.site-nav ul {
+     gap: .25rem;
+  }
+
+  /* Stack nav items to the right and allow wrapping */
+  nav.site-nav {
+     display: block;
+  }
+
+  nav.site-nav ul {
+     flex-wrap: wrap;
+     justify-content: flex-end;
+  }
+
+  nav.site-nav a {
+     padding: .45rem .6rem;
+     font-size: .95rem;
+  }
+
+  .brand .site-title {
+     font-size: 1rem;
+  }
+}
+
+/* Page content helpers */
+main {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+/* Cards / surface elements */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  color: var(--text);
+}
+
+/* Utilities */
+.text-muted { color: var(--muted); }
+.small { font-size: .875rem; }
+
+/* Accessibility: focus-visible */
+:focus:not(:focus-visible) { outline: none; }
+:focus-visible { outline: 3px solid rgba(11,95,255,0.12); outline-offset: 3px; }
+/* About me section: text alignment, font sizing, and spacing */
+section.about,
+.about-me {
+    display: block;
+    padding: 2rem;
+    background: transparent;
+    text-align: left;           /* default alignment */
+    gap: 1rem;
+}
+
+/* Heading and basic typography */
+.about-me h2,
+section.about h2 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+/* Lead paragraph / intro — slightly larger for emphasis */
+.about-me .lead,
+section.about .lead {
+    margin: 0 0 0.75rem 0;
+    font-size: 1.125rem;        /* larger than body */
+    line-height: 1.6;
+    font-weight: 500;
+    color: var(--text);
+}
+
+/* Main bio/body copy — comfortable reading size and spacing */
+.about-me .bio,
+section.about .bio {
+    margin: 0 0 1rem 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(15, 23, 36, 0.9);
+}
+
+/* Metadata / small details */
+.about-me .meta,
+section.about .meta {
+    font-size: . nine rem;
+    font-size: .95rem;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* Optional centered layout modifier */
+.about-me.center,
+section.about.center {
+    text-align: center;
+}
+
+/* Two-column variant for wider screens (title + content side-by-side) */
+.about-me.row,
+section.about.row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+/* Reduce padding and font sizes on smaller viewports */
+@media (max-width: 768px) {
+    section.about,
+    .about-me {
+        padding: 1rem;
+    }
+
+    .about-me h2,
+    section.about h2 {
+        font-size: 1.25rem;
+    }
+
+    .about-me .lead,
+    section.about .lead {
+        font-size: 1.03rem;
+    }
+
+    .about-me .bio,
+    section.about .bio {
+        font-size: .98rem;
+        line-height: 1.6;
+    }
+
+    .about-me.row,
+    section.about.row {
+        grid-template-columns: 1fr;
+    }
+}
+/* Projects section */
+.projects {
+    padding: 2rem 0;
+}
+
+/* Section header inside projects */
+.projects .projects-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Project list: flexible row, wraps on small screens */
+.project-list {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: stretch;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Individual project card */
+.project-card {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1rem;
+    color: var(--text);
+    transition: transform .12s ease, box-shadow .12s ease;
+    width: calc(33.333% - 0.66rem); /* three columns layout with gap compensation */
+    min-width: 220px;
+}
+
+/* Hover/active state */
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(15,23,36,0.08);
+}
+
+/* Thumbnail / media area */
+.project-thumb {
+    width: 100%;
+    height: 160px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(11,95,255,0.06), rgba(20,184,166,0.04));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* If using an img inside thumbnail */
+.project-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Title and metadata row */
+.project-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+
+/* Project title */
+.project-title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* Short description */
+.project-desc {
+    margin: 0;
+    font-size: .95rem;
+    line-height: 1.5;
+    color: rgba(15,23,36,0.85);
+}
+
+/* Tags / tech stack */
+.project-tags {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    margin-top: .25rem;
+}
+
+.project-tags .tag {
+    background: rgba(11,95,255,0.06);
+    color: var(--primary);
+    font-size: .8rem;
+    padding: .25rem .5rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+/* Action row (links / buttons) */
+.project-actions {
+    display: flex;
+    gap: .5rem;
+    margin-top: .5rem;
+    align-items: center;
+}
+
+/* Small link-style button */
+.project-actions a {
+    text-decoration: none;
+    padding: .45rem .65rem;
+    border-radius: 8px;
+    font-weight: 600;
+    color: var(--primary);
+    background: transparent;
+    transition: background .12s ease, transform .08s ease;
+}
+
+.project-actions a.cta {
+    background: linear-gradient(90deg, var(--primary), #1967ff);
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(11,95,255,0.08);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1100px) {
+    .project-card { width: calc(50% - .75rem); } /* two columns */
+    .project-thumb { height: 140px; }
+}
+
+@media (max-width: 640px) {
+    .project-list { gap: .75rem; }
+    .project-card {
+        width: 100%;          /* single column on small screens */
+        padding: .85rem;
+    }
+    .project-thumb { height: 120px; }
+    .projects { padding: 1rem 0; }
+}
+/* Skills list with icon badges using ::before */
+.skills {
+    padding: 1rem 0;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skill-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .35rem .6rem;
+    border-radius: 999px;
+    background: rgba(15,23,36,0.03);
+    color: var(--text);
+    font-weight: 600;
+    font-size: .95rem;
+    transition: transform .12s ease, box-shadow .12s ease;
+    box-shadow: 0 2px 6px rgba(15,23,36,0.04);
+}
+
+/* Icon slot before each skill item */
+.skill-list li::before {
+    content: "";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1;
+    color: #fff;
+    background: rgba(11,95,255,0.12);
+}
+
+/* Per-skill icons — use emojis (fallback-friendly) and subtle brand colors */
+.skill--html::before    { content: "🔶"; background: #e44d26; }
+.skill--css::before     { content: "🎨"; background: #2965f1; }
+.skill--js::before      { content: "🟨"; background: #f7df1e; color: #000; }
+.skill--ts::before      { content: "🔷"; background: #3178c6; }
+.skill--react::before   { content: "⚛️";  background: #61dafb; color: #000; }
+.skill--python::before  { content: "🐍"; background: #3776ab; }
+.skill--git::before     { content: "🔧"; background: #f05032; }
+.skill--node::before    { content: "⬢"; background: #3c873a; color: #fff; }
+.skill--docker::before  { content: "🐳"; background: #2496ed; }
+.skill--sql::before     { content: "🗄️"; background: #00758f; }
+
+/* Hover/focus affordance */
+.skill-list li:hover,
+.skill-list li:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(15,23,36,0.08);
+}
+
+/* Make the small badge slightly larger on small screens for readability */
+@media (max-width: 640px) {
+    .skill-list li::before { width: 22px; height: 22px; font-size: 13px; }
+    .skill-list li { font-size: 1rem; padding: .4rem .7rem; }
+}
+/* Contact section + accessible form */
+.contact {
+    padding: 2rem 0;
+}
+
+.contact .contact-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.contact h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.contact .lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+}
+
+/* Form surface */
+.contact-form {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.25rem;
+    max-width: 900px;
+    width: 100%;
+}
+
+/* Grid layout: two-column for name/email, single column for message */
+.contact-form form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    align-items: start;
+}
+
+/* Each labelled control */
+.form-field {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Label and required marker */
+.form-field label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.35rem;
+    color: var(--text);
+}
+
+/* visually-hidden helper for accessibility */
+.visually-hidden {
+    position: absolute !important;
+    height: 1px; width: 1px;
+    overflow: hidden; clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap; border: 0; padding: 0; margin: -1px;
+}
+
+/* Inputs and textarea */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid rgba(15,23,36,0.08);
+    background: transparent;
+    font-size: 1rem;
+    color: var(--text);
+    transition: border-color .12s ease, box-shadow .12s ease;
+    min-height: 40px;
+}
+
+/* Larger message box */
+textarea {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* Focus state (accessible and visible) */
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 8px 20px rgba(11,95,255,0.06);
+}
+
+/* Field helper and error text */
+.field-help {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-top: 0.35rem;
+}
+
+.field-error {
+    font-size: 0.875rem;
+    color: #d92d20;
+    margin-top: 0.35rem;
+}
+
+/* Mark required labels visually */
+.form-field label .required::after {
+    content: " *";
+    color: #d92d20;
+    margin-left: 0.15rem;
+}
+
+/* Mark an invalid control */
+.input--error {
+    border-color: #d92d20 !important;
+    box-shadow: none !important;
+}
+
+/* Make a full-width row (e.g., message, actions) */
+.form-row-full {
+    grid-column: 1 / -1;
+}
+
+/* Actions row: submit / reset */
+.form-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    align-items: center;
+    grid-column: 1 / -1;
+    margin-top: 0.25rem;
+}
+
+/* Buttons */
+button.btn {
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+}
+
+button.btn.primary {
+    background: linear-gradient(90deg, var(--primary), #1967ff);
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(11,95,255,0.1);
+}
+
+button.btn.secondary {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid rgba(11,95,255,0.08);
+}
+
+/* Disabled state */
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Responsive: stack the form on small screens */
+@media (max-width: 768px) {
+    .contact-form form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        justify-content: flex-start;
+    }
+} 
+/* Responsive enhancements: extra breakpoints + mobile nav (hamburger) + responsive media */
+
+/* Extra general breakpoints for layout tweaks */
+@media (max-width: 1100px) {
+    /* Slightly tighter container on medium screens */
+    :root { --header-height: 64px; }
+}
+
+@media (max-width: 992px) {
+    /* Adjust typography / spacing for tablet */
+    body { font-size: 15.5px; }
+}
+
+/* Primary mobile breakpoint (requested) */
+@media (max-width: 768px) {
+    /* Make header more compact */
+    :root { --header-height: 56px; }
+
+    header.site-header {
+        padding: 0 .5rem;
+    }
+
+    .header-row {
+        gap: .5rem;
+    }
+
+    /* Show a hamburger / nav toggle. Expect JS to toggle .nav-open on header (or use checkbox hack). */
+    .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: background .12s ease, transform .12s ease;
+    }
+
+    .nav-toggle:focus {
+        outline: none;
+        box-shadow: 0 6px 18px rgba(11,95,255,0.08);
+    }
+
+    /* Hamburger bars */
+    .nav-toggle .bar {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: var(--text);
+        border-radius: 2px;
+        position: relative;
+        transition: transform .18s ease, opacity .12s ease;
+    }
+    .nav-toggle .bar::before,
+    .nav-toggle .bar::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 22px;
+        height: 2px;
+        background: inherit;
+        border-radius: 2px;
+        transition: transform .18s ease, top .18s ease, bottom .18s ease;
+    }
+    .nav-toggle .bar::before { top: -7px; }
+    .nav-toggle .bar::after  { bottom: -7px; }
+
+    /* Hide the regular horizontal nav and prepare mobile menu */
+    nav.site-nav {
+        display: none; /* hidden by default on mobile */
+        position: absolute;
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+        background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.96));
+        box-shadow: 0 18px 36px rgba(15,23,36,0.08);
+        padding: .75rem;
+        border-bottom-left-radius: 12px;
+        border-bottom-right-radius: 12px;
+        z-index: 45;
+    }
+
+    /* Stacked nav items */
+    nav.site-nav ul {
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+        align-items: stretch;
+    }
+
+    nav.site-nav a {
+        display: flex;
+        justify-content: space-between;
+        padding: .7rem .85rem;
+        font-size: 0.98rem;
+        border-radius: 8px;
+    }
+
+    /* Primary CTA becomes full-width in the mobile menu */
+    nav.site-nav a.cta {
+        width: 100%;
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    /* When header gains .nav-open (toggle by JS), show menu and animate hamburger */
+    header.site-header.nav-open nav.site-nav {
+        display: block;
+    }
+
+    header.site-header.nav-open .nav-toggle .bar {
+        transform: rotate(45deg);
+    }
+    header.site-header.nav-open .nav-toggle .bar::before {
+        top: 0;
+        transform: rotate(0);
+        opacity: 0;
+    }
+    header.site-header.nav-open .nav-toggle .bar::after {
+        bottom: 0;
+        transform: rotate(-90deg);
+    }
+}
+
+/* Optional: checkbox-hack support (if markup uses #nav-toggle input before nav) */
+@media (max-width: 768px) {
+    input#nav-toggle { position: absolute; left: -9999px; }
+    input#nav-toggle:checked ~ nav.site-nav { display: block; }
+    input#nav-toggle:checked + label .bar { transform: rotate(45deg); }
+    input#nav-toggle:checked + label .bar::before { top: 0; opacity: 0; }
+    input#nav-toggle:checked + label .bar::after  { bottom: 0; transform: rotate(-90deg); }
+}
+
+/* Small-screen adjustments for project cards / skills etc. already mostly handled earlier.
+     Add a narrow-screen tweak for very small devices */
+@media (max-width: 480px) {
+    body { font-size: 15px; }
+    .brand .site-title { font-size: 0.95rem; }
+    nav.site-nav a { padding: .6rem .6rem; font-size: .95rem; }
+    .project-thumb { height: 100px; }
+    .contact-form { padding: .85rem; }
+}
+
+/* Make images, pictures, videos, iframes responsive everywhere */
+img,
+picture,
+video,
+iframe,
+embed,
+object {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    /* prevent overflow when used inside flex items */
+    max-height: 100%;
+}
+
+/* Utility: ensure video elements keep aspect ratio when width constrained */
+.video-responsive {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 by default */
+    height: 0;
+    overflow: hidden;
+}
+.video-responsive iframe,
+.video-responsive video {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Small improvement: prefer touch targets on small screens */
+@media (max-width: 768px) {
+    nav.site-nav a,
+    .nav-toggle {
+        -webkit-tap-highlight-color: rgba(0,0,0,0.06);
+    }
+}
